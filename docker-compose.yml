@@ -1,0 +1,13 @@
+version: "3.9"
+services:
+  ticket-rpa-ia:
+    build: .
+    container_name: grupo2_ticket_rpa_ia
+    ports:
+      - "8501:8501"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_MODEL=gpt-4o-mini
+    volumes:
+      - ./output_rpa:/app/output_rpa
+    restart: unless-stopped
